@@ -1,0 +1,69 @@
+# Blog posts shown on the homepage.
+# The entry with lead: true gets the large slot on the left; the next two (by `order`) go on the right.
+# Only entries with featured: true are shown.
+#
+# Fields
+#   id, title, url, publication, date (YYYY-MM-DD)
+#   description   shown for the lead post only
+#   topics        small label above the title, e.g. "GraalVM / Release"
+#   tile          big text on the thumbnail tile (used when there is no image)
+#   tileLabel     small label on the tile
+#   image         optional cover image file name in src/assets/projects/ (replaces the tile)
+#   featured, lead, order
+
+- id: trivago-graalvm-migration
+  title: "Inside trivago’s GraalVM Migration: Native Image for GraphQL at Scale"
+  url: https://medium.com/graalvm/inside-trivagos-graalvm-migration-native-image-for-graphql-at-scale-912bca9df841
+  publication: GraalVM blog
+  date: 2026-04-02
+  description: "trivago’s engineers on moving their GraphQL subgraphs to Native Image: less warm-up pain, fewer replicas, lower CPU, and the lessons they learned along the way."
+  topics: Native Image / Case study
+  tile: "GraphQL at scale"
+  tileLabel: Interview
+  image: cover-trivago.jpg
+  featured: true
+  lead: true
+  order: 1
+
+- id: graalvm-25-5
+  title: "GraalVM 25.5 is here!"
+  url: https://medium.com/graalvm/graalvm-25-5-is-here-19535117b14b
+  publication: GraalVM blog
+  date: 2026-11-03
+  topics: GraalVM / Release
+  tile: "25.5"
+  tileLabel: Release
+  image: cover-graalvm-25-5.jpg
+  featured: true
+  order: 2
+
+- id: voxxed-days-amsterdam-recap
+  title: "My Voxxed Days Amsterdam Recap"
+  url: https://medium.com/@alina.yurenko/my-voxxed-days-amsterdam-recap-af0e4e647f56
+  publication: Medium
+  date: 2026-04-08
+  topics: Conferences / Community
+  tile: "Amsterdam"
+  tileLabel: Recap
+  image: cover-voxxed-amsterdam.jpg
+  featured: true
+  order: 3
+
+# Not on the homepage right now, kept for later.
+- id: ai-travel-assistant
+  title: "Building an AI Travel Assistant with GraalVM, Micronaut, and LangChain4j"
+  url: https://medium.com/graalvm/building-an-ai-travel-assistant-with-graalvm-micronaut-and-langchain4j-b722c473f9d2
+  publication: GraalVM blog
+  date: 2026-02-19
+  topics: AI / Java
+  tile: "AI travel assistant"
+  tileLabel: Tutorial
+
+- id: five-cool-applications
+  title: "5 Cool Applications You Can Build With Java and GraalVM"
+  url: https://www.javaadvent.com/2024/12/5-cool-applications-you-can-build-with-java-and-graalvm.html
+  publication: Java Advent
+  date: 2024-12-17
+  topics: GraalVM / Native Image
+  tile: "5 apps"
+  tileLabel: Tutorial

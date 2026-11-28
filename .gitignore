@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Full-resolution source photos: keep locally, don't publish.
+# The processed web versions in src/assets/photos/ are committed instead.
+originals/

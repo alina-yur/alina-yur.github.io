@@ -1,0 +1,63 @@
+---
+import { nav, contact, site } from '../data/site';
+const isActive = (_href: string) => false; // single page: no active state
+---
+<header class="wrap">
+  <div class="flex items-center justify-between gap-6 py-6 lg:py-8">
+    <a href="/" class="display text-[1.6rem] tracking-[-0.02em] lg:text-[1.75rem]" aria-label={`${site.name}, home`}>
+      {site.name}
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-9 text-[0.95rem]">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'relative py-1 transition-colors hover:text-ink',
+                isActive(item.href) ? 'text-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-ink' : 'text-ink/70',
+              ]}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={contact.href} class="btn hidden sm:inline-flex" rel="me noopener" target="_blank">
+        {contact.label} <span aria-hidden="true">↗</span>
+      </a>
+
+      <!-- Mobile menu: native <details>, no JS -->
+      <details class="group relative lg:hidden">
+        <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-[3px] border border-line [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <span class="block h-px w-4 bg-ink shadow-[0_5px_0_var(--color-ink),0_-5px_0_var(--color-ink)] group-open:rotate-45 group-open:shadow-none"></span>
+        </summary>
+        <nav aria-label="Main" class="absolute right-0 z-40 mt-3 w-56 border border-line bg-paper p-2 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.2)]">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}
+                  class:list={['block px-3 py-2.5 text-[0.98rem]', isActive(item.href) ? 'text-ink underline underline-offset-4' : 'text-ink/75']}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li class="mt-1 border-t border-line pt-1">
+              <a href={contact.href} class="block px-3 py-2.5 text-[0.98rem]" rel="me noopener" target="_blank">Contact ↗</a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Close the mobile menu after jumping to a section.
+  document.querySelectorAll<HTMLAnchorElement>('header details a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+  );
+</script>

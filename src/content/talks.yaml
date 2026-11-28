@@ -1,0 +1,574 @@
+# Talks, workshops, livestreams and podcasts.
+# Source of truth: github.com/alina-yur/public-speaking (checked Nov 2026).
+#
+# Fields
+#   id        unique slug
+#   title     talk title as given on the event page
+#   event     conference / show
+#   location  optional, "City" or "Country"
+#   date      YYYY-MM-DD (first day of the event if multi-day)
+#   type      talk | deep-dive | keynote | workshop | bof | livestream | interview | podcast
+#   topics    tags used for filtering
+#   url       recording if there is one, otherwise the event/session page
+#   recording true when url points at a recording
+#   slides    optional link to slides
+#   repo      optional link to demo repository
+#   featured  true = shown on the homepage (first 3 by `order`). Usually your three most recent talks.
+#   order     homepage order (lower first)
+
+- id: spring-native-future-spring-io-2026
+  title: "Spring Native: The Future of Fast and Efficient Spring Applications"
+  event: Spring I/O
+  location: Barcelona
+  date: 2026-04-14
+  type: talk
+  topics: [Spring Boot, GraalVM, Native Image, Performance]
+  url: https://www.youtube.com/watch?v=cpHrLgJ-OJY
+  recording: true
+  repo: https://github.com/alina-yur/the-future-of-spring-native
+
+- id: graalvm-in-practice-devoxx-be-2025
+  title: "Deep Dive: GraalVM in Practice"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2025-10-06
+  type: deep-dive
+  topics: [GraalVM, Native Image, Java, Performance]
+  url: https://www.youtube.com/watch?v=1J6mbMReOnI
+  recording: true
+  repo: https://github.com/alina-yur/graalvm-in-practice
+
+- id: llm-inference-devoxx-be-2024
+  title: "Practical LLM Inference in Modern Java"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2024-10-07
+  type: talk
+  topics: [AI, GraalVM, Java]
+  url: https://www.youtube.com/watch?v=zgAMxC7lzkc
+  recording: true
+
+# ---- 2026 ----
+- id: floci-2026
+  title: "Floci: lightweight local AWS emulator, powered by GraalVM"
+  event: GraalVM YouTube
+  date: 2026-06-17
+  type: livestream
+  topics: [GraalVM, Native Image, Open Source]
+  url: https://www.youtube.com/watch?v=wQVQHuJ0FC0
+  recording: true
+
+- id: graalvm-25-1-release-stream
+  title: "GraalVM 25.1 Release Stream"
+  event: GraalVM YouTube
+  date: 2026-06-30
+  type: livestream
+  topics: [GraalVM]
+  url: https://www.youtube.com/watch?v=vmPscsMBqFc
+  recording: true
+
+- id: graalvm-25-devoxx-pl-2026
+  title: "GraalVM 25: What's New and What's Next"
+  event: Devoxx Poland
+  location: Kraków
+  date: 2026-06-17
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://devoxx.pl/
+  recording: false
+
+- id: ai-search-devoxx-gr-2026
+  title: "Building Fast AI Search and Automation with GraalVM"
+  event: Devoxx Greece
+  location: Athens
+  date: 2026-04-23
+  type: talk
+  topics: [AI, GraalVM, Native Image]
+  url: https://devoxx.gr/
+  recording: false
+
+- id: public-speaking-workshop-devoxx-gr-2026
+  title: "Public speaking workshop"
+  event: Devoxx Greece
+  location: Athens
+  date: 2026-04-24
+  type: workshop
+  topics: [Community, Developer Experience]
+  url: https://devoxx.gr/talk/?id=18102
+  recording: false
+
+- id: graalvm-25-vdams-2026
+  title: "GraalVM 25: What's New and What's Next"
+  event: Voxxed Days Amsterdam
+  date: 2026-04-01
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://amsterdam.voxxeddays.com/
+  recording: false
+
+- id: whats-next-confitura-2026
+  title: "What's New and What's Next for GraalVM"
+  event: Confitura
+  location: Warsaw
+  date: 2026-09-25
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://confitura.pl
+  recording: false
+
+- id: vector-search-devoxx-be-2026
+  title: "Expanding Vector Search Beyond Similarity"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2026-10-05
+  type: talk
+  topics: [AI, Java]
+  url: https://devoxx.be
+  recording: false
+  repo: https://github.com/alina-yur/swiss-travel-advisor
+
+- id: graalvm-next-devoxx-be-2026
+  title: "GraalVM Next: Layers, Crema, and WebAssembly in Action"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2026-10-05
+  type: talk
+  topics: [GraalVM, Native Image]
+  url: https://devoxx.be
+  recording: false
+
+- id: whats-next-oredev-2026
+  title: "What's New and What's Next for GraalVM"
+  event: Øredev
+  location: Malmö
+  date: 2026-11-04
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://oredev.org/
+  recording: false
+  featured: true
+  order: 3
+
+- id: ai-search-porto-2026
+  title: "Building Fast AI Search and Automation with GraalVM"
+  event: Porto Tech Hub
+  location: Porto
+  date: 2026-11-10
+  type: talk
+  topics: [AI, GraalVM]
+  url: https://portotechhub.com/
+  recording: false
+  featured: true
+  order: 2
+
+- id: whats-next-vdthess-2026
+  title: "What's New and What's Next in GraalVM"
+  event: Voxxed Days Thessaloniki
+  location: Thessaloniki
+  date: 2026-11-20
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://voxxeddays.com/thessaloniki/
+  recording: false
+  featured: true
+  order: 1
+
+- id: jvm-ai-panel-vdthess-2026
+  title: "Does the JVM still matter in the AI era? (panel)"
+  event: Voxxed Days Thessaloniki
+  location: Thessaloniki
+  date: 2026-11-20
+  type: talk
+  topics: [AI, Java, Community]
+  url: https://voxxeddays.com/thessaloniki/
+  recording: false
+
+# ---- 2025 ----
+- id: production-vd-cern-2025
+  title: "Bring the Action: Using GraalVM in Production"
+  event: Voxxed Days CERN
+  location: Geneva
+  date: 2025-01-15
+  type: talk
+  topics: [GraalVM, Native Image]
+  url: https://www.youtube.com/watch?v=lJ6627CD8n4
+  recording: true
+
+- id: production-javaone-2025
+  title: "Using GraalVM in Production"
+  event: JavaOne
+  location: Redwood Shores
+  date: 2025-03-18
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://www.oracle.com/javaone/
+  recording: false
+  slides: https://www.slideshare.net/slideshow/using-graalvm-in-production-javaone-pdf/277036060
+
+- id: llm-inference-vdz-2025
+  title: "Practical LLM Inference in Modern Java"
+  event: Voxxed Days Zurich
+  location: Zurich
+  date: 2025-03-25
+  type: talk
+  topics: [AI, Java]
+  url: https://www.youtube.com/watch?v=KooKPWB_ktk
+  recording: true
+
+- id: production-deep-dive-vdams-2025
+  title: "[Deep Dive] Bring the Action: Using GraalVM in Production"
+  event: Voxxed Days Amsterdam
+  location: Amsterdam
+  date: 2025-04-03
+  type: deep-dive
+  topics: [GraalVM, Native Image, Performance]
+  url: https://www.youtube.com/watch?v=VVUngUrMjAo
+  recording: true
+
+- id: production-devoxx-uk-2025
+  title: "Bring the Action: Using GraalVM in Production"
+  event: Devoxx UK
+  location: London
+  date: 2025-05-07
+  type: talk
+  topics: [GraalVM, Native Image]
+  url: https://www.youtube.com/watch?v=oYcxUx0RHzc
+  recording: true
+
+- id: picnic-graalpy-2025
+  title: "Extending Java with Python and JavaScript at Picnic (with Rick Ossendrijver)"
+  event: GraalVM YouTube
+  date: 2025-05-20
+  type: livestream
+  topics: [GraalVM, Java, Open Source]
+  url: https://www.youtube.com/watch?v=-JuchoMU75U
+  recording: true
+
+- id: five-apps-jnation-2025
+  title: "5 cool applications to build with GraalVM"
+  event: JNation
+  location: Coimbra
+  date: 2025-05-27
+  type: talk
+  topics: [GraalVM, Native Image, AI]
+  url: https://www.youtube.com/watch?v=gQ8HjB8u8J4
+  recording: true
+
+- id: five-apps-devbcn-2025
+  title: "5 cool applications to build with GraalVM"
+  event: DevBcn
+  location: Barcelona
+  date: 2025-07-08
+  type: talk
+  topics: [GraalVM, Native Image]
+  url: https://www.youtube.com/watch?v=t6id9pVzEP0
+  recording: true
+
+- id: flags-javazone-2025
+  title: "Fun With (Native Image) Flags"
+  event: JavaZone
+  location: Oslo
+  date: 2025-09-03
+  type: talk
+  topics: [Native Image, Performance]
+  url: https://2025.javazone.no/en
+  recording: false
+
+- id: bof-devoxx-be-2025
+  title: "GraalVM Community BOF"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2025-10-06
+  type: bof
+  topics: [GraalVM, Community]
+  url: https://m.devoxx.com/events/dvbe25/talks/8911/graalvm-community-bof
+  recording: false
+
+# ---- 2024 ----
+- id: production-devoxx-be-2024
+  title: "Bring the action: using GraalVM in production"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2024-10-07
+  type: talk
+  topics: [GraalVM, Native Image]
+  url: https://www.youtube.com/watch?v=axQXBKHSwkM
+  recording: true
+
+- id: spring-boot-migration-devoxx-be-2024
+  title: "Migrating Spring Boot apps to GraalVM"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2024-10-07
+  type: talk
+  topics: [Spring Boot, GraalVM]
+  url: https://www.youtube.com/watch?v=yQC6LBSw2zs
+  recording: true
+
+- id: java-23-release-stream
+  title: "Java 23 Release Stream"
+  event: Java YouTube
+  date: 2024-09-17
+  type: livestream
+  topics: [Java]
+  url: https://www.youtube.com/watch?v=QG9xKpgwOI4
+  recording: true
+
+- id: going-aot-spring-io-2024
+  title: "Going AOT: Everything you need to know about GraalVM for Java applications"
+  event: Spring I/O
+  location: Barcelona
+  date: 2024-05-30
+  type: talk
+  topics: [GraalVM, Spring Boot, Native Image]
+  url: https://www.youtube.com/watch?v=YclrKfEUHrI
+  recording: true
+
+- id: going-aot-devoxx-uk-2024
+  title: "Going AOT: Everything you need to know about GraalVM for Java applications"
+  event: Devoxx UK
+  location: London
+  date: 2024-05-08
+  type: talk
+  topics: [GraalVM, Native Image]
+  url: https://www.youtube.com/watch?v=t4Hwra4t83w
+  recording: true
+
+- id: going-aot-devoxx-fr-2024
+  title: "Going AOT: Everything you need to know about GraalVM for Java applications"
+  event: Devoxx France
+  location: Paris
+  date: 2024-04-17
+  type: talk
+  topics: [GraalVM, Native Image]
+  url: https://www.youtube.com/watch?v=ukY9Kzu6sc0
+  recording: true
+
+- id: spring-boot-jcon-2024
+  title: "Fast and Lightweight Spring Boot Applications with GraalVM"
+  event: JCON Europe
+  location: Cologne
+  date: 2024-05-13
+  type: talk
+  topics: [Spring Boot, GraalVM]
+  url: https://www.youtube.com/watch?v=cO3DcwEbKoY
+  recording: true
+
+- id: goto-venkat-2024
+  title: "Cruising Along with Java (with Venkat Subramaniam)"
+  event: GOTO
+  date: 2024-05-16
+  type: interview
+  topics: [Java]
+  url: https://www.youtube.com/watch?v=5mudzKW0tFI
+  recording: true
+
+- id: geek-narrator-2024
+  title: "High performance with GraalVM"
+  event: The Geek Narrator Podcast
+  date: 2024-04-15
+  type: podcast
+  topics: [GraalVM, Performance]
+  url: https://www.youtube.com/watch?v=0272oxUbmgc
+  recording: true
+
+- id: going-aot-javazone-2024
+  title: "Going AOT: Everything you need to know about GraalVM for Java applications"
+  event: JavaZone
+  location: Oslo
+  date: 2024-09-04
+  type: talk
+  topics: [GraalVM, Native Image]
+  url: https://2024.javazone.no/
+  recording: false
+  slides: https://www.slideshare.net/slideshow/going-aot-with-graalvm-for-java-javazone/271731823
+
+- id: nutshell-jfokus-2024
+  title: "GraalVM In a Nutshell"
+  event: Jfokus
+  location: Stockholm
+  date: 2024-02-07
+  type: talk
+  topics: [GraalVM]
+  url: https://www.youtube.com/watch?v=R9m_HpmbquY
+  recording: true
+
+# ---- 2023 ----
+- id: unscripted-goto-2023
+  title: "Unleashing Native Imaging Power in GraalVM"
+  event: GOTO Unscripted
+  date: 2023-12-05
+  type: interview
+  topics: [GraalVM, Native Image]
+  url: https://www.youtube.com/watch?v=VS3fW2dJXMQ
+  recording: true
+
+- id: native-image-devoxx-be-2023
+  title: "Everything you need to know about GraalVM Native Image"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2023-10-02
+  type: deep-dive
+  topics: [GraalVM, Native Image]
+  url: https://www.youtube.com/watch?v=QMwtJojhzl8
+  recording: true
+  slides: https://www.slideshare.net/alinayurenko/everything-you-need-to-know-about-graalvm-native-image
+
+- id: bootiful-aot-devoxx-be-2023
+  title: "Bootiful AOT with Spring Boot 3"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2023-10-02
+  type: deep-dive
+  topics: [Spring Boot, GraalVM]
+  url: https://www.youtube.com/watch?v=M-7r35sttQI
+  recording: true
+
+- id: goto-aarhus-2023
+  title: "Java In The Cloud With GraalVM"
+  event: GOTO Aarhus
+  location: Aarhus
+  date: 2023-05-22
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://www.youtube.com/watch?v=cT-nq3Ghv2E
+  recording: true
+
+- id: spring-io-keynote-2023
+  title: "Spring I/O Keynote"
+  event: Spring I/O
+  location: Barcelona
+  date: 2023-05-18
+  type: keynote
+  topics: [Spring Boot, GraalVM]
+  url: https://youtu.be/IgmeFeTU1a4?t=1227
+  recording: true
+
+- id: going-native-spring-io-2023
+  title: "Going Native: Fast and Lightweight Spring Boot Applications with GraalVM"
+  event: Spring I/O
+  location: Barcelona
+  date: 2023-05-18
+  type: talk
+  topics: [Spring Boot, GraalVM]
+  url: https://www.youtube.com/watch?v=8umoZWj6UcU
+  recording: true
+
+- id: bootiful-graalvm-devoxx-uk-2023
+  title: "Bootiful GraalVM"
+  event: Devoxx UK
+  location: London
+  date: 2023-05-10
+  type: talk
+  topics: [Spring Boot, GraalVM]
+  url: https://www.youtube.com/watch?v=3OBhk1c0GBs
+  recording: true
+
+- id: five-steps-geecon-2023
+  title: "Supercharge your GraalVM applications in 5 steps"
+  event: GeeCON
+  location: Kraków
+  date: 2023-04-19
+  type: talk
+  topics: [GraalVM, Performance]
+  url: https://www.youtube.com/watch?v=GqzeHctH9Rg
+  recording: true
+
+- id: bootiful-podcast-2023
+  title: "GraalVM advocate Alina Yurenko on a Bootiful Podcast"
+  event: Bootiful Podcast
+  date: 2023-01-19
+  type: podcast
+  topics: [GraalVM, Spring Boot]
+  url: https://spring.io/blog/2023/01/26/a-bootiful-podcast-graalvm-advocate-alina-yurenko-on-a-bootiful-podcast
+  recording: true
+
+- id: frameworks-vdz-2023
+  title: "Awesome Java applications with GraalVM and Java microservices frameworks"
+  event: Voxxed Days Zurich
+  location: Zurich
+  date: 2023-03-16
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://www.youtube.com/watch?v=7OKc7Eyuins
+  recording: true
+
+# ---- 2022 and earlier ----
+- id: five-steps-devoxx-be-2022
+  title: "Supercharge your Native Image applications in 5 steps!"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2022-10-10
+  type: talk
+  topics: [Native Image, Performance]
+  url: https://www.youtube.com/watch?v=gPA-yE6q_PQ
+  recording: true
+
+- id: revolutionizing-devoxx-be-2022
+  title: "Revolutionizing Java-Based Applications with GraalVM"
+  event: Devoxx Belgium
+  location: Antwerp
+  date: 2022-10-10
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://www.youtube.com/watch?v=mhmqomex1zk
+  recording: true
+
+- id: cloud-native-devoxx-pl-2022
+  title: "Cloud-Native Applications with GraalVM"
+  event: Devoxx Poland
+  location: Kraków
+  date: 2022-06-22
+  type: talk
+  topics: [GraalVM]
+  url: https://www.youtube.com/watch?v=BWIkoXyXUDM
+  recording: true
+
+- id: do-more-jdconf-2022
+  title: "Do more with GraalVM"
+  event: JDConf
+  date: 2022-05-06
+  type: talk
+  topics: [GraalVM]
+  url: https://learn.microsoft.com/en-us/shows/jdconf-2022/do-more-with-graalvm
+  recording: true
+
+- id: oracle-dev-live-2021
+  title: "Fast and Efficient Microservices for Java with GraalVM"
+  event: Oracle Developer Live
+  date: 2021-03-30
+  type: talk
+  topics: [GraalVM, Java]
+  url: https://www.youtube.com/watch?v=_eRD6qJqtNw
+  recording: true
+
+- id: qcon-london-2020
+  title: "Maximizing Applications Performance with GraalVM"
+  event: QCon London
+  location: London
+  date: 2020-03-02
+  type: talk
+  topics: [GraalVM, Performance]
+  url: https://www.infoq.com/presentations/graalvm-ruby-javascript-python/
+  recording: true
+
+- id: jit-aot-qcon-sf-2019
+  title: "JIT vs AOT Performance With GraalVM"
+  event: QCon San Francisco
+  location: San Francisco
+  date: 2019-11-11
+  type: talk
+  topics: [GraalVM, Performance]
+  url: https://archive.qconsf.com/sf2019/presentation/performance
+  recording: false
+
+- id: jax-london-2019
+  title: "New Opportunities for Developers with GraalVM"
+  event: JAX London
+  location: London
+  date: 2019-10-01
+  type: talk
+  topics: [GraalVM]
+  url: https://jaxlondon.com/archive-2019/
+  recording: false
+  slides: https://jaxlondon.com/wp-content/uploads/2019/11/New_Opportunities_for_Developers_with_GraalVM.pdf

@@ -1,0 +1,32 @@
+---
+import { site, profiles, contact } from '../data/site';
+const y = new Date().getFullYear();
+---
+<footer class="wrap mt-32 lg:mt-40" id="contact">
+  <div class="rule grid gap-10 py-14 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="display text-3xl">{site.name}</p>
+      <p class="mt-3 text-muted">Developer advocate in {site.location}.</p>
+    </div>
+    <div class="md:col-span-4">
+      <p class="eyebrow mb-3">Elsewhere</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {profiles.map((p) => (
+          <li><a href={p.href} rel="me noopener" target="_blank" class="link">{p.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="md:col-span-3">
+      <p class="eyebrow mb-3">Say hello</p>
+      <p class="text-[0.95rem] leading-relaxed text-ink/85">
+        Talks, collaborations, or just a good question: the easiest way to reach me is{' '}
+        <a href={contact.href} class="underline underline-offset-4" rel="me noopener" target="_blank">LinkedIn</a>{' '}
+        or{' '}<a href="https://x.com/alina_yurenko" class="underline underline-offset-4" rel="me noopener" target="_blank">X</a>.
+      </p>
+    </div>
+  </div>
+  <div class="rule flex flex-col gap-2 py-6 text-[0.8rem] text-muted sm:flex-row sm:justify-between">
+    <p>© {y} {site.name}</p>
+    <p>All photos by <a href="https://ddphotography.gr/" class="underline underline-offset-4 hover:text-ink" target="_blank" rel="noopener">Dimitris Doutsiopoulos</a></p>
+  </div>
+</footer>

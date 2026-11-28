@@ -1,0 +1,93 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f3f3f0;
+  --color-paper-2: #edeeeb;
+  --color-ink: #212121;
+  --color-ink-strong: #18191b;
+  --color-muted: #70736f;
+  --color-line: #dadbd7;
+  --color-slate: #4a5563; /* the one, rarely used accent */
+
+  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --container-site: 84rem; /* 1344px */
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 2px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
+
+  /* Serif display */
+  .display {
+    font-family: var(--font-serif);
+    font-variation-settings: 'opsz' 72;
+    font-weight: 450;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
+  }
+  .h-section {
+    font-family: var(--font-serif);
+    font-variation-settings: 'opsz' 72;
+    font-weight: 450;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    @apply text-[2.5rem] sm:text-5xl lg:text-[3.5rem];
+  }
+
+  .meta { @apply font-mono text-[0.78rem] tracking-[0.01em] text-muted; }
+  .eyebrow { @apply text-[0.8rem] text-muted; }
+
+  /* Understated underlined link with arrow */
+  .link {
+    @apply inline-flex items-center gap-2 text-[0.95rem] text-ink;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 3px;
+    transition: background-size 0.3s ease;
+  }
+  .link:hover { background-size: 0% 1px; background-position: 100% 100%; }
+  .link .arr { transition: transform 0.25s ease; }
+  .link:hover .arr { transform: translateX(3px); }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-[3px] bg-ink-strong px-4 py-2.5 text-[0.92rem] text-paper transition-colors;
+  }
+  .btn:hover { background: #33353a; }
+
+  .tag { @apply inline-block rounded-[2px] bg-paper-2 px-2 py-0.5 font-mono text-[0.7rem] text-muted; }
+
+  .rule { @apply border-t border-line; }
+
+  /* Rows that lift slightly on hover */
+  .row-link .row-arrow { transition: transform 0.25s ease; }
+  .row-link:hover .row-arrow { transform: translate(2px, -2px); }
+  .row-link:hover .row-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+  .photo { @apply overflow-hidden bg-ink; }
+  .photo img { transition: transform 0.8s cubic-bezier(.2,.7,.2,1); }
+  .photo:hover img { transform: scale(1.015); }
+
+  .prose-site p { @apply mb-5 text-[1.075rem] leading-[1.7] text-ink/90; }
+  .prose-site a { @apply underline decoration-line underline-offset-4 hover:decoration-ink; }
+}

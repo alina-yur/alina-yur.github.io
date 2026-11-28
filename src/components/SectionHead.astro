@@ -1,0 +1,12 @@
+---
+interface Props { title: string; href?: string; linkLabel?: string; id?: string; external?: boolean }
+const { title, href, linkLabel, id, external = false } = Astro.props;
+---
+<div class="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 lg:mb-12">
+  <h2 class="h-section" id={id}>{title}</h2>
+  {href && (
+    <a href={href} class="link shrink-0 whitespace-nowrap" {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+      {linkLabel}<span class="arr" aria-hidden="true">{external ? '↗' : '→'}</span>
+    </a>
+  )}
+</div>

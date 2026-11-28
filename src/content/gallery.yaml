@@ -1,0 +1,39 @@
+# Photo band between Blog Posts and Community: two rows of two.
+# Photos keep their own shape; each row lines up to the same height.
+#
+# Fields
+#   id     unique name
+#   file   file name in src/assets/gallery/ (black-and-white versions made by `npm run photos`)
+#   alt    short description for screen readers
+#   row    1 or 2
+#   order  position within the row (left to right)
+#   focus  optional, only matters on very narrow screens: which part of the photo to keep, e.g. "60% 40%"
+
+- id: podium-wave
+  file: podium-wave.jpg
+  alt: "Alina at the Devoxx Greece podium, waving to the audience"
+  row: 1
+  order: 1
+
+- id: corner-talks
+  file: corner-talks.jpg
+  alt: "Alina laughing during a Corner Talks conversation at Devoxx Greece"
+  row: 1
+  order: 2
+
+- id: stage-heart
+  file: stage-heart.jpg
+  alt: "Alina making a heart with her hands on the Devoxx Belgium stage"
+  row: 2
+  order: 1
+
+- id: portrait
+  file: portrait.jpg
+  alt: "Alina standing on stage in a quilted jacket, smiling"
+  row: 2
+  order: 2
+
+# Not shown right now (add a row/order to bring it back):
+# - id: spring-io-2026
+#   file: spring-io-2026.jpg
+#   alt: "Alina speaking at the podium on the Spring I/O 2026 stage"

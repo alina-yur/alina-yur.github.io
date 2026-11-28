@@ -1,0 +1,105 @@
+# Demos and projects.
+# Fields
+#   id, title, description (one sentence), stack, role, repo, links (optional list of {label, url}),
+#   image (optional, file name in src/assets/projects/), imageFit (contain for diagrams, cover for screenshots/photos),
+#   topics (shown as tags), year, featured (homepage), order
+
+- id: swiss-travel-advisor
+  title: Swiss Travel Advisor
+  description: "An AI travel assistant for Switzerland: ask for “a cozy ski town” and it works out intent, runs vector and spatial search in Oracle, and calls tools like a wishlist."
+  stack: [Micronaut 5, LangChain4j, Oracle AI Database, GraalVM Native Image]
+  role: Author and maintainer
+  repo: https://github.com/alina-yur/swiss-travel-advisor
+  image: swiss-travel-advisor.png
+  imageFit: contain
+  topics: [AI, GraalVM, Java]
+  year: 2026
+  featured: true
+  order: 1
+
+- id: oracle-database-vector-search
+  title: Pet Store Vector Search
+  description: "Semantic product search with Spring AI and Oracle vector store, compiled ahead of time with GraalVM."
+  stack: [Spring Boot, Spring AI, Oracle Database 26ai, OpenAI embeddings, GraalVM]
+  role: Author and maintainer
+  repo: https://github.com/alina-yur/oracle-database-vector-search
+  links:
+    - label: Blog post
+      url: https://medium.com/oracledevs/fast-ai-search-with-graalvm-spring-boot-and-oracle-database-4e8ba46c9a74
+  image: embedding-search.webp
+  imageFit: contain
+  topics: [AI, Spring Boot, GraalVM]
+  year: 2026
+  featured: true
+  order: 2
+
+- id: native-spring-boot
+  title: Native Spring Boot
+  description: "A working reference for Spring Boot on GraalVM: JIT vs. AOT, PGO, optimization levels, linking options, monitoring and testing, all with commands you can run."
+  stack: [Spring Boot, GraalVM Native Image, Maven]
+  role: Author and maintainer
+  repo: https://github.com/alina-yur/native-spring-boot
+  image: monitoring.png
+  imageFit: cover
+  topics: [Spring Boot, Native Image, Performance]
+  year: 2026
+  featured: true
+  order: 3
+
+- id: graalvm-in-practice
+  title: GraalVM in Practice
+  description: "Companion repo for my Devoxx Belgium deep dive: migrating Spring PetClinic, reflection and library config, Crema, and performance tuning."
+  stack: [GraalVM, Native Image, Spring Boot, Micronaut]
+  role: Author
+  repo: https://github.com/alina-yur/graalvm-in-practice
+  links:
+    - label: Recording
+      url: https://www.youtube.com/watch?v=1J6mbMReOnI
+  topics: [GraalVM, Native Image, Performance]
+  year: 2025
+
+- id: the-future-of-spring-native
+  title: The Future of Spring Native
+  description: "Demos and notes from Spring I/O 2026, including ML-enabled profile inference (GraalNN) for peak throughput without a profiling run."
+  stack: [Spring Boot, GraalVM, GraalNN]
+  role: Author
+  repo: https://github.com/alina-yur/the-future-of-spring-native
+  links:
+    - label: Recording
+      url: https://www.youtube.com/watch?v=cpHrLgJ-OJY
+  topics: [Spring Boot, Native Image, Performance]
+  year: 2026
+
+- id: great-python-with-graalpy
+  title: Great Python with GraalPy
+  description: "Embedding Python 3.11 in Java with the Polyglot API, calling Java from Python, and shipping both as one native executable."
+  stack: [GraalPy, Java, Maven, Native Image]
+  role: Author
+  repo: https://github.com/alina-yur/great-python-with-graalpy
+  topics: [GraalVM, Java, Open Source]
+  year: 2026
+
+- id: native-langchain4j
+  title: Native LangChain4j
+  description: "A LangChain4j and OpenAI example, compiled with GraalVM Native Image."
+  stack: [LangChain4j, OpenAI, GraalVM]
+  role: Author
+  repo: https://github.com/alina-yur/native-langchain4j
+  topics: [AI, Java, Native Image]
+  year: 2026
+
+- id: native-spring-ai
+  title: Native Spring AI
+  description: "A travel recommendation app built with Spring AI and the OpenAI API, running as a native executable."
+  stack: [Spring AI, OpenAI, GraalVM]
+  role: Author
+  repo: https://github.com/alina-yur/native-spring-ai
+  topics: [AI, Spring Boot, Native Image]
+
+- id: native-micronaut-reflection
+  title: Native Micronaut Reflection
+  description: "Shows how Micronaut's @ReflectiveAccess registers reflection metadata for Native Image at build time."
+  stack: [Micronaut, GraalVM Native Image]
+  role: Author
+  repo: https://github.com/alina-yur/native-micronaut-reflection
+  topics: [Native Image, Java]

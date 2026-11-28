@@ -1,0 +1,254 @@
+---
+// The whole site is this one page. Content comes from src/content/*.yaml.
+import { getCollection } from 'astro:content';
+import { Picture, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import { projectImage, galleryImage } from '../data/format';
+import { repoStats } from '../data/github';
+import hero from '../assets/photos/hero-devoxx-belgium-color.jpg';
+import communityPhoto from '../assets/photos/community-audience.jpg';
+
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+
+const talks = (await getCollection('talks')).filter((t) => t.data.featured).sort(byOrder).slice(0, 3);
+const posts = (await getCollection('articles')).filter((a) => a.data.featured).sort(byOrder);
+const lead = posts.find((p) => p.data.lead) ?? posts[0];
+const side = posts.filter((p) => p !== lead).slice(0, 2);
+const projects = (await getCollection('projects')).filter((p) => p.data.featured).sort(byOrder).slice(0, 3);
+const stats = Object.fromEntries(await Promise.all(projects.map(async (p) => [p.id, await repoStats(p.data.repo)] as const)));
+const community = (await getCollection('community')).sort(byOrder);
+const galleryAll = await getCollection('gallery');
+const galleryRows = [1, 2].map((r) =>
+  galleryAll.filter((g) => g.data.row === r).sort(byOrder).map((g) => {
+    const src = galleryImage(g.data.file);
+    return { ...g.data, src, ar: src.width / src.height };
+  }),
+).filter((r) => r.length);
+
+const fullDate = (d?: Date) =>
+  d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+const shortDate = (d?: Date) =>
+  d ? d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+
+const context = [
+  { k: 'Based in', v: 'Zurich, Switzerland' },
+  { k: 'Focus', v: 'GraalVM, Java, AI' },
+  { k: 'Community', v: 'Open source & DevRel' },
+  { k: 'On stage', v: 'Talks & workshops' },
+];
+---
+<Base>
+  <!-- Hero -->
+  <section class="wrap pt-6 lg:pt-10" aria-labelledby="hi">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5 lg:pb-6">
+        <h1 id="hi" class="display text-[3.6rem] sm:text-[5rem] lg:whitespace-nowrap lg:text-[4.6rem] xl:text-[5.6rem]">Hi, I’m Alina.</h1>
+        <p class="mt-7 max-w-[30rem] text-[1.3rem] leading-[1.45] text-ink/75 sm:text-[1.45rem]">
+          Developer advocate, speaker, and open-source enthusiast based in Zurich.
+        </p>
+        <p class="mt-5 max-w-[30rem] text-[1.02rem] leading-relaxed text-muted">
+          I work at Oracle, where I spend a lot of time with GraalVM, Java, and the people building cool things with them.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a href="#speaking" class="btn">Explore my work <span aria-hidden="true">↓</span></a>
+          <a href="#about" class="link">About me<span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="photo relative aspect-[3/2] rounded-[3px] lg:rounded-tl-[11rem] xl:rounded-tl-[13rem]">
+          <Picture src={hero} formats={['avif', 'webp']} widths={[640, 960, 1280, 1536]} sizes="(min-width: 1024px) 58vw, 100vw"
+            loading="eager" fetchpriority="high"
+            alt="Alina speaking on stage at Devoxx Belgium, mid-explanation with both hands raised, the Devoxx Belgium sign beside her"
+            class="absolute inset-0 h-full w-full object-cover object-[70%_40%]" />
+        </div>
+      </div>
+    </div>
+
+    <dl class="rule mt-14 grid grid-cols-2 border-b border-line lg:mt-16 lg:grid-cols-4">
+      {context.map((c, i) => (
+        <div class:list={['px-1 py-5 sm:px-4 lg:py-6', i % 2 === 1 && 'border-l border-line pl-5', i >= 2 && 'border-t border-line lg:border-t-0', i > 0 && 'lg:border-l lg:pl-6']}>
+          <dt class="eyebrow">{c.k}</dt>
+          <dd class="mt-1 text-[1.05rem] font-medium">{c.v}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- Speaking -->
+  <section class="wrap mt-32 scroll-mt-8 lg:mt-40" id="speaking" aria-labelledby="speaking-h">
+    <SectionHead title="Speaking" id="speaking-h" href="https://github.com/alina-yur/public-speaking" linkLabel="All talks on GitHub" external />
+    <ol>
+      {talks.map((t, i) => (
+        <li class="grid grid-cols-[6.5rem_1.25rem_1fr] items-baseline gap-x-3 sm:grid-cols-[7.5rem_1.5rem_1fr] sm:gap-x-4 md:grid-cols-[10rem_2rem_1fr] md:gap-x-6">
+          <span class="meta pt-7 text-[0.8rem] text-ink/70 sm:text-[0.85rem]">{fullDate(t.data.date)}</span>
+          <span class="relative flex h-full justify-center self-stretch" aria-hidden="true">
+            <span class:list={['absolute w-px bg-line', i === 0 ? 'top-[2.15rem] bottom-0' : i === talks.length - 1 ? 'top-0 h-[2.15rem]' : 'inset-y-0']}></span>
+            <span class="relative mt-[1.85rem] h-[9px] w-[9px] rounded-full border border-ink bg-paper"></span>
+          </span>
+          <a href={t.data.url} target="_blank" rel="noopener" class="row-link grid items-baseline gap-x-6 border-b border-line py-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_2rem]">
+            <span class="row-title text-[1.05rem] font-medium leading-snug md:text-[1.12rem]">{t.data.title}</span>
+            <span class="mt-1 text-[0.92rem] text-muted md:mt-0 md:text-[0.95rem]">{t.data.location && !t.data.event.includes(t.data.location) ? `${t.data.event} · ${t.data.location}` : t.data.event}</span>
+            <span class="row-arrow hidden justify-self-end md:inline-block" aria-hidden="true">↗</span>
+            <span class="sr-only">{t.data.recording ? '(recording, ' : '('}opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Projects and Demos -->
+  <section class="wrap mt-32 scroll-mt-8 lg:mt-40" id="projects" aria-labelledby="projects-h">
+    <SectionHead title="Projects and Demos" id="projects-h" href="https://github.com/alina-yur?tab=repositories" linkLabel="All repos on GitHub" external />
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+      {projects.map((p) => {
+        const img = projectImage(p.data.image);
+        return (
+          <article class="flex flex-col overflow-hidden rounded-[3px] border border-line bg-paper">
+            {img && (
+              <div class="photo relative aspect-[16/9] border-b border-line bg-white">
+                <Image src={img} alt={`Diagram from the ${p.data.title} repository`} widths={[480, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  class:list={['absolute inset-0 h-full w-full grayscale', p.data.imageFit === 'contain' ? 'object-contain bg-white p-5' : 'object-cover object-left-top']} />
+              </div>
+            )}
+            <div class="flex flex-1 flex-col p-6 lg:p-7">
+              <ul class="flex flex-wrap gap-1.5" aria-label="Topics">
+                {p.data.topics.map((t) => <li class="rounded-full border border-line px-2.5 py-0.5 text-[0.72rem] text-ink/75">{t}</li>)}
+              </ul>
+              <h3 class="mt-4 text-[1.3rem] font-medium leading-snug tracking-[-0.01em]">
+                <a href={p.data.repo} target="_blank" rel="noopener" class="row-link"><span class="row-title">{p.data.title}</span></a>
+              </h3>
+              <p class="mt-3 text-[0.96rem] leading-relaxed text-ink/75">{p.data.description}</p>
+              <p class="meta mt-4 leading-relaxed">{p.data.stack.join(' · ')}</p>
+              {stats[p.id] && (
+                <p class="meta mt-3 flex items-center gap-4">
+                  <span class="inline-flex items-center gap-1.5" title="GitHub stars">
+                    <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 1.6l1.95 3.95 4.36.63-3.15 3.07.74 4.34L8 11.54l-3.9 2.05.74-4.34L1.69 6.18l4.36-.63z"/></svg>
+                    <span class="sr-only">Stars: </span>{stats[p.id]!.stars}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5" title="GitHub forks">
+                    <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="4" cy="3" r="1.6"/><circle cx="12" cy="3" r="1.6"/><circle cx="8" cy="13" r="1.6"/><path d="M4 4.6v1.4c0 1.3 1 2.2 2.2 2.2h3.6c1.2 0 2.2-.9 2.2-2.2V4.6M8 8.2v3.2"/></svg>
+                    <span class="sr-only">Forks: </span>{stats[p.id]!.forks}
+                  </span>
+                </p>
+              )}
+              <a href={p.data.repo} target="_blank" rel="noopener" class="link mt-auto self-start pt-6">View project<span class="arr" aria-hidden="true">→</span><span class="sr-only"> {p.data.title} on GitHub</span></a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="wrap mt-32 scroll-mt-8 lg:mt-40" id="blog" aria-labelledby="blog-h">
+    <SectionHead title="Blog Posts" id="blog-h" href="https://medium.com/@alina.yurenko" linkLabel="All posts on Medium" external />
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-0">
+      {lead && (
+        <article class="grid gap-7 sm:grid-cols-2 lg:col-span-7 lg:pr-12">
+          <a href={lead.data.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"
+            class:list={['photo relative flex flex-col justify-between rounded-[3px] bg-ink-strong p-7 text-paper', lead.data.image ? 'aspect-[16/9] self-start' : 'aspect-[4/3]']}>
+            {projectImage(lead.data.image) ? (
+              <Image src={projectImage(lead.data.image)!} alt="" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 30vw, 100vw" class="absolute inset-0 h-full w-full object-cover" />
+            ) : (
+              <>
+                <span class="meta !text-paper/60">{lead.data.tileLabel}</span>
+                <span class="display text-[2.6rem] leading-[1]">{lead.data.tile}</span>
+              </>
+            )}
+          </a>
+          <div class="flex flex-col">
+            <p class="meta">{lead.data.topics}</p>
+            <h3 class="display mt-3 text-[1.9rem] leading-[1.1]">
+              <a href={lead.data.url} target="_blank" rel="noopener" class="row-link"><span class="row-title">{lead.data.title}</span></a>
+            </h3>
+            {lead.data.description && <p class="mt-4 text-[0.98rem] leading-relaxed text-ink/75">{lead.data.description}</p>}
+            <p class="meta mt-auto pt-5">{lead.data.publication} · {shortDate(lead.data.date)}</p>
+          </div>
+        </article>
+      )}
+      <div class="lg:col-span-5 lg:border-l lg:border-line lg:pl-12">
+        {side.map((a, i) => (
+          <article class:list={['grid grid-cols-[8.5rem_1fr] gap-6 sm:grid-cols-[11rem_1fr]', i > 0 ? 'rule mt-7 pt-7' : '']}>
+            <a href={a.data.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"
+              class:list={['photo relative flex flex-col justify-between self-start rounded-[3px] bg-paper-2 p-4', a.data.image ? 'aspect-[16/9]' : 'aspect-[4/3]']}>
+              {projectImage(a.data.image) ? (
+                <Image src={projectImage(a.data.image)!} alt="" widths={[240, 400]} sizes="180px" class="absolute inset-0 h-full w-full object-cover" />
+              ) : (
+                <>
+                  <span class="meta !text-[0.65rem]">{a.data.tileLabel}</span>
+                  <span class="display text-[1.55rem] leading-[1] text-ink/85">{a.data.tile}</span>
+                </>
+              )}
+            </a>
+            <div>
+              <p class="meta">{a.data.topics}</p>
+              <h3 class="mt-2 text-[1.08rem] font-medium leading-snug">
+                <a href={a.data.url} target="_blank" rel="noopener" class="row-link"><span class="row-title">{a.data.title}</span></a>
+              </h3>
+              <p class="meta mt-2">{a.data.publication} · {shortDate(a.data.date)}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  {galleryRows.length > 0 && (
+    <section class="mt-32 bg-[#242528] py-14 sm:py-20 lg:mt-40 lg:py-24" aria-label="Photos from conferences">
+      <div class="wrap flex flex-col gap-3 sm:gap-4">
+        {galleryRows.map((row) => (
+          <div class="flex gap-3 sm:gap-4">
+            {row.map((p) => (
+              <figure class="photo relative overflow-hidden" style={`flex:${p.ar} 1 0;aspect-ratio:${p.ar}`}>
+                <Image src={p.src} alt={p.alt} widths={[480, 800, 1200, 1600]}
+                  sizes={`(min-width: 1344px) ${Math.round(1248 * p.ar / row.reduce((a, b) => a + b.ar, 0))}px, ${Math.round(100 * p.ar / row.reduce((a, b) => a + b.ar, 0))}vw`}
+                  class="absolute inset-0 h-full w-full object-cover" style={p.focus ? `object-position:${p.focus}` : undefined} />
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Community -->
+  <section class="wrap mt-32 scroll-mt-8 lg:mt-40" id="community" aria-labelledby="community-h">
+    <SectionHead title="Community" id="community-h" />
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="photo relative aspect-[16/10] rounded-[3px] lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
+        <Picture src={communityPhoto} formats={['avif', 'webp']} widths={[640, 960, 1400]} sizes="(min-width: 1024px) 58vw, 100vw"
+          alt="Alina in the audience at a conference, smiling and making a heart with her hands"
+          class="absolute inset-0 h-full w-full object-cover object-[78%_35%]" />
+      </div>
+      <ul class="flex flex-col justify-center lg:col-span-5 lg:border-l lg:border-line lg:pl-12">
+        {community.map((c, i) => (
+          <li class:list={['py-6', i > 0 && 'rule']}>
+            <p class="eyebrow">{c.data.role}</p>
+            <h3 class="mt-1 text-[1.2rem] font-medium">
+              {c.data.url ? (
+                <a href={c.data.url} target="_blank" rel="noopener" class="row-link"><span class="row-title">{c.data.title}</span> <span class="row-arrow ml-0.5 inline-block text-ink/60" aria-hidden="true">↗</span></a>
+              ) : c.data.title}
+            </h3>
+            <p class="mt-1.5 text-[0.96rem] leading-relaxed text-muted">{c.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="wrap mt-32 scroll-mt-8 lg:mt-40" id="about" aria-labelledby="about-h">
+    <div class="rule grid gap-8 pt-12 lg:grid-cols-12 lg:gap-12">
+      <h2 id="about-h" class="h-section lg:col-span-4">A bit more about me</h2>
+      <div class="lg:col-span-7 lg:col-start-6">
+        <p class="text-[1.2rem] leading-[1.6] text-ink/85">
+          I love making complex technology more approachable, bringing people together, and learning something new along the way.
+          I’m from Ukraine, live in Zurich, and I’m fond of both programming languages and the human kind.
+          Outside of work you’ll find me travelling, reading fiction, or at the gym. Not running, though.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

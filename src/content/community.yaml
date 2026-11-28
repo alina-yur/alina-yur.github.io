@@ -1,0 +1,30 @@
+# Community section. Shown in `order`.
+# Fields: id, title, role, description, url, order
+
+- id: graalvm-community-summit
+  title: GraalVM Community Summit
+  role: Organizer
+  description: "The yearly get-together of GraalVM core committers and partners."
+  url: https://www.graalvm.org/community/
+  order: 1
+
+- id: voxxed-days-zurich
+  title: Voxxed Days Zurich
+  role: Team
+  description: "Part of the team behind Zurich’s developer conference."
+  url: https://voxxeddays.com/zurich/
+  order: 2
+
+- id: devoxx-uk
+  title: Devoxx UK
+  role: Program committee
+  description: "Program committee member."
+  # url left out for now: devoxx.co.uk currently redirects to Devoxx Belgium
+  order: 3
+
+- id: java-conferences
+  title: Java Conferences
+  role: Maintainer
+  description: "The community-run list of Java conferences and open CFPs behind javaconferences.org."
+  url: https://github.com/javaconferences/javaconferences.github.io
+  order: 4
